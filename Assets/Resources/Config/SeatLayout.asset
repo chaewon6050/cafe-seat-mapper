@@ -1,0 +1,532 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8853d74a24d46448d475961f8b1a7b, type: 3}
+  m_Name: SeatLayout
+  m_EditorClassIdentifier: Assembly-CSharp::CafeSeatMapper.Domain.SeatLayoutAsset
+  layoutVersion: 1
+  seats:
+  - seatId: fw-1-seat-1
+    displayCode: FW1-1
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.43110347}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-1-seat-2
+    displayCode: FW1-2
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.49210346}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-1-seat-3
+    displayCode: FW1-3
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.55310345}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-1-seat-4
+    displayCode: FW1-4
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.61410344}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-1-seat-5
+    displayCode: FW1-5
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.6751034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-1-seat-6
+    displayCode: FW1-6
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.7361034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-1-seat-7
+    displayCode: FW1-7
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.7971034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-1-seat-8
+    displayCode: FW1-8
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.8581034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-1-seat-9
+    displayCode: FW1-9
+    tableId: fw-1
+    tableCode: FW1
+    normalizedPosition: {x: 0.021321962, y: 0.9191034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-2-seat-1
+    displayCode: FW2-1
+    tableId: fw-2
+    tableCode: FW2
+    normalizedPosition: {x: 0.08, y: 0.9613447}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-2-seat-2
+    displayCode: FW2-2
+    tableId: fw-2
+    tableCode: FW2
+    normalizedPosition: {x: 0.137, y: 0.9613447}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-2-seat-3
+    displayCode: FW2-3
+    tableId: fw-2
+    tableCode: FW2
+    normalizedPosition: {x: 0.19399999, y: 0.9613447}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-2-seat-4
+    displayCode: FW2-4
+    tableId: fw-2
+    tableCode: FW2
+    normalizedPosition: {x: 0.251, y: 0.9613447}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fw-2-seat-5
+    displayCode: FW2-5
+    tableId: fw-2
+    tableCode: FW2
+    normalizedPosition: {x: 0.308, y: 0.9613447}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-1-seat-1
+    displayCode: FA1-1
+    tableId: fa-1
+    tableCode: FA1
+    normalizedPosition: {x: 0.137, y: 0.55310345}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-1-seat-2
+    displayCode: FA1-2
+    tableId: fa-1
+    tableCode: FA1
+    normalizedPosition: {x: 0.19899999, y: 0.55310345}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-1-seat-3
+    displayCode: FA1-3
+    tableId: fa-1
+    tableCode: FA1
+    normalizedPosition: {x: 0.137, y: 0.48110345}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-1-seat-4
+    displayCode: FA1-4
+    tableId: fa-1
+    tableCode: FA1
+    normalizedPosition: {x: 0.19899999, y: 0.48110345}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-2-seat-1
+    displayCode: FA2-1
+    tableId: fa-2
+    tableCode: FA2
+    normalizedPosition: {x: 0.137, y: 0.6751034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-2-seat-2
+    displayCode: FA2-2
+    tableId: fa-2
+    tableCode: FA2
+    normalizedPosition: {x: 0.199, y: 0.6751034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-3-seat-1
+    displayCode: FA3-1
+    tableId: fa-3
+    tableCode: FA3
+    normalizedPosition: {x: 0.137, y: 0.8581034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-3-seat-2
+    displayCode: FA3-2
+    tableId: fa-3
+    tableCode: FA3
+    normalizedPosition: {x: 0.19899999, y: 0.8581034}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-3-seat-3
+    displayCode: FA3-3
+    tableId: fa-3
+    tableCode: FA3
+    normalizedPosition: {x: 0.137, y: 0.78610337}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: fa-3-seat-4
+    displayCode: FA3-4
+    tableId: fa-3
+    tableCode: FA3
+    normalizedPosition: {x: 0.19899999, y: 0.78610337}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-1-seat-1
+    displayCode: SW1-1
+    tableId: sw-1
+    tableCode: SW1
+    normalizedPosition: {x: 0.08, y: 0.33}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-1-seat-2
+    displayCode: SW1-2
+    tableId: sw-1
+    tableCode: SW1
+    normalizedPosition: {x: 0.14199999, y: 0.33}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-1-seat-3
+    displayCode: SW1-3
+    tableId: sw-1
+    tableCode: SW1
+    normalizedPosition: {x: 0.08, y: 0.25800002}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-1-seat-4
+    displayCode: SW1-4
+    tableId: sw-1
+    tableCode: SW1
+    normalizedPosition: {x: 0.14199999, y: 0.25800002}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-1-seat-5
+    displayCode: SW1-5
+    tableId: sw-1
+    tableCode: SW1
+    normalizedPosition: {x: 0.08, y: 0.18600002}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-2-seat-1
+    displayCode: SW2-1
+    tableId: sw-2
+    tableCode: SW2
+    normalizedPosition: {x: 0.27, y: 0.33}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-2-seat-2
+    displayCode: SW2-2
+    tableId: sw-2
+    tableCode: SW2
+    normalizedPosition: {x: 0.33200002, y: 0.33}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-2-seat-3
+    displayCode: SW2-3
+    tableId: sw-2
+    tableCode: SW2
+    normalizedPosition: {x: 0.27, y: 0.25800002}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-2-seat-4
+    displayCode: SW2-4
+    tableId: sw-2
+    tableCode: SW2
+    normalizedPosition: {x: 0.33200002, y: 0.25800002}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: sw-2-seat-5
+    displayCode: SW2-5
+    tableId: sw-2
+    tableCode: SW2
+    normalizedPosition: {x: 0.27, y: 0.18600002}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-1-seat-1
+    displayCode: BW1-1
+    tableId: bw-1
+    tableCode: BW1
+    normalizedPosition: {x: 0.8108742, y: 0.9682412}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-1-seat-2
+    displayCode: BW1-2
+    tableId: bw-1
+    tableCode: BW1
+    normalizedPosition: {x: 0.8728742, y: 0.9682412}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-1-seat-3
+    displayCode: BW1-3
+    tableId: bw-1
+    tableCode: BW1
+    normalizedPosition: {x: 0.8108742, y: 0.8962412}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-1-seat-4
+    displayCode: BW1-4
+    tableId: bw-1
+    tableCode: BW1
+    normalizedPosition: {x: 0.8728742, y: 0.8962412}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-1-seat-5
+    displayCode: BW1-5
+    tableId: bw-1
+    tableCode: BW1
+    normalizedPosition: {x: 0.8108742, y: 0.8242412}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-1
+    displayCode: BW2-1
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8055864, y: 0.74172413}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-2
+    displayCode: BW2-2
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8675864, y: 0.74172413}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-3
+    displayCode: BW2-3
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8946703, y: 0.74172413}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-4
+    displayCode: BW2-4
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8055864, y: 0.6697241}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-5
+    displayCode: BW2-5
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8675864, y: 0.6697241}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-6
+    displayCode: BW2-6
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8946703, y: 0.6697241}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-7
+    displayCode: BW2-7
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8055864, y: 0.59772414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-8
+    displayCode: BW2-8
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8675864, y: 0.59772414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: bw-2-seat-9
+    displayCode: BW2-9
+    tableId: bw-2
+    tableCode: BW2
+    normalizedPosition: {x: 0.8946703, y: 0.59772414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-1
+    displayCode: BA1-1
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.6090403, y: 0.8172414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-2
+    displayCode: BA1-2
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.6710403, y: 0.8172414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-3
+    displayCode: BA1-3
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.73304033, y: 0.8172414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-4
+    displayCode: BA1-4
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.6090403, y: 0.7452414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-5
+    displayCode: BA1-5
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.6710403, y: 0.7452414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-6
+    displayCode: BA1-6
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.73304033, y: 0.7452414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-7
+    displayCode: BA1-7
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.6090403, y: 0.6732414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-8
+    displayCode: BA1-8
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.6710403, y: 0.6732414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-9
+    displayCode: BA1-9
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.73304033, y: 0.6732414}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-10
+    displayCode: BA1-10
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.6090403, y: 0.60124135}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-11
+    displayCode: BA1-11
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.6710403, y: 0.60124135}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-1-seat-12
+    displayCode: BA1-12
+    tableId: ba-1
+    tableCode: BA1
+    normalizedPosition: {x: 0.73304033, y: 0.60124135}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-1
+    displayCode: BA2-1
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.61653167, y: 0.5241379}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-2
+    displayCode: BA2-2
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.67853165, y: 0.5241379}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-3
+    displayCode: BA2-3
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.7405317, y: 0.5241379}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-4
+    displayCode: BA2-4
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.61653167, y: 0.45213792}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-5
+    displayCode: BA2-5
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.67853165, y: 0.45213792}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-6
+    displayCode: BA2-6
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.7405317, y: 0.45213792}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-7
+    displayCode: BA2-7
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.61653167, y: 0.3827241}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-8
+    displayCode: BA2-8
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.67853165, y: 0.38013792}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-9
+    displayCode: BA2-9
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.7405317, y: 0.38013792}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ba-2-seat-10
+    displayCode: BA2-10
+    tableId: ba-2
+    tableCode: BA2
+    normalizedPosition: {x: 0.61653167, y: 0.30813792}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: cw-1-seat-1
+    displayCode: CW1-1
+    tableId: cw-1
+    tableCode: CW1
+    normalizedPosition: {x: 0.57, y: 0.16}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: cw-1-seat-2
+    displayCode: CW1-2
+    tableId: cw-1
+    tableCode: CW1
+    normalizedPosition: {x: 0.63199997, y: 0.16}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: cw-2-seat-1
+    displayCode: CW2-1
+    tableId: cw-2
+    tableCode: CW2
+    normalizedPosition: {x: 0.7, y: 0.16}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: cw-3-seat-1
+    displayCode: CW3-1
+    tableId: cw-3
+    tableCode: CW3
+    normalizedPosition: {x: 0.8, y: 0.16}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: cw-3-seat-2
+    displayCode: CW3-2
+    tableId: cw-3
+    tableCode: CW3
+    normalizedPosition: {x: 0.862, y: 0.16}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: cw-3-seat-3
+    displayCode: CW3-3
+    tableId: cw-3
+    tableCode: CW3
+    normalizedPosition: {x: 0.8, y: 0.088}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: cw-3-seat-4
+    displayCode: CW3-4
+    tableId: cw-3
+    tableCode: CW3
+    normalizedPosition: {x: 0.862, y: 0.088}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: cw-3-seat-5
+    displayCode: CW3-5
+    tableId: cw-3
+    tableCode: CW3
+    normalizedPosition: {x: 0.8, y: 0.016000003}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ca-1-seat-1
+    displayCode: CA1-1
+    tableId: ca-1
+    tableCode: CA1
+    normalizedPosition: {x: 0.3, y: 0.14}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ca-1-seat-2
+    displayCode: CA1-2
+    tableId: ca-1
+    tableCode: CA1
+    normalizedPosition: {x: 0.36200002, y: 0.14}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ca-1-seat-3
+    displayCode: CA1-3
+    tableId: ca-1
+    tableCode: CA1
+    normalizedPosition: {x: 0.42400002, y: 0.14}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ca-1-seat-4
+    displayCode: CA1-4
+    tableId: ca-1
+    tableCode: CA1
+    normalizedPosition: {x: 0.3, y: 0.068}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ca-1-seat-5
+    displayCode: CA1-5
+    tableId: ca-1
+    tableCode: CA1
+    normalizedPosition: {x: 0.36200002, y: 0.068}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ca-1-seat-6
+    displayCode: CA1-6
+    tableId: ca-1
+    tableCode: CA1
+    normalizedPosition: {x: 0.42400002, y: 0.068}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ca-1-seat-7
+    displayCode: CA1-7
+    tableId: ca-1
+    tableCode: CA1
+    normalizedPosition: {x: 0.3, y: -0.003999993}
+    normalizedSize: {x: 0.057, y: 0.061}
+  - seatId: ca-1-seat-8
+    displayCode: CA1-8
+    tableId: ca-1
+    tableCode: CA1
+    normalizedPosition: {x: 0.36200002, y: -0.003999993}
+    normalizedSize: {x: 0.057, y: 0.061}
