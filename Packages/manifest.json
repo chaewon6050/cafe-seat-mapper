@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.unity.modules.jsonserialize": "1.0.0",
     "com.unity.textmeshpro": "3.2.0-pre.7",
     "com.unity.modules.ui": "1.0.0"
   }
