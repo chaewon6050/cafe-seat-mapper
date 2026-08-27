@@ -14,6 +14,7 @@ namespace CafeSeatMapper.Presentation
     public class CafeAppController : MonoBehaviour
     {
         private const int MaxOrderDigits = 4;
+        private const float SeatMapPadding = .04f;
         private readonly Dictionary<string, int> ordersBySeat = new();
         private readonly Dictionary<string, Button> seatButtons = new();
         private SeatLayoutAsset layout;
@@ -93,11 +94,13 @@ namespace CafeSeatMapper.Presentation
             var mapPanel = Panel(root.transform, "SeatMap", new Color(0.12f, 0.14f, 0.17f));
             Place(mapPanel.GetComponent<RectTransform>(), new(0.30f, 0.07f), new(0.675f, 0.80f));
             seatArea = mapPanel.transform;
+            var mapBounds = SeatMapBounds.From(layout.seats, SeatMapPadding);
             foreach (var seat in layout.seats)
             {
                 var currentSeat = seat;
                 var button = Button(seatArea, currentSeat.displayCode, new Color(0.27f, 0.31f, 0.36f), () => SeatPressed(currentSeat));
-                Place(button.GetComponent<RectTransform>(), currentSeat.normalizedPosition, currentSeat.normalizedSize);
+                var mapRect = mapBounds.GetRect(currentSeat);
+                Place(button.GetComponent<RectTransform>(), mapRect.position, mapRect.size);
                 seatButtons[currentSeat.seatId] = button;
             }
         }
@@ -278,6 +281,40 @@ namespace CafeSeatMapper.Presentation
         }
         private void HideModal() { if (modal != null) Destroy(modal); modal = null; }
 
+        /// <summary>현재 배치의 실제 경계에 일정한 여백을 더해 지도 안에 표시합니다.</summary>
+        private readonly struct SeatMapBounds
+        {
+            private readonly Vector2 minimum;
+            private readonly Vector2 size;
+            private readonly float padding;
+
+            private SeatMapBounds(Vector2 minimum, Vector2 size, float padding)
+            {
+                this.minimum = minimum;
+                this.size = size;
+                this.padding = padding;
+            }
+
+            public static SeatMapBounds From(IEnumerable<SeatDefinition> seats, float padding)
+            {
+                var minimum = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+                var maximum = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+                foreach (var seat in seats)
+                {
+                    minimum = Vector2.Min(minimum, seat.normalizedPosition);
+                    maximum = Vector2.Max(maximum, seat.normalizedPosition + seat.normalizedSize);
+                }
+                return new SeatMapBounds(minimum, Vector2.Max(maximum - minimum, Vector2.one * .01f), padding);
+            }
+
+            public Rect GetRect(SeatDefinition seat)
+            {
+                var contentSize = Vector2.one * (1f - padding * 2f);
+                var position = Vector2.one * padding + Vector2.Scale(seat.normalizedPosition - minimum, contentSize) / size;
+                var seatSize = Vector2.Scale(seat.normalizedSize, contentSize) / size;
+                return new Rect(position, seatSize);
+            }
+        }
         private static T NewObject<T>(string name) where T : Component => new GameObject(name, typeof(RectTransform), typeof(T)).GetComponent<T>();
         private static GameObject Panel(Transform parent, string name, Color color)
         {

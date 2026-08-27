@@ -98,7 +98,8 @@ namespace CafeSeatMapper.EditorTools
             var canvasSize = SeatLayoutGeometry.CanvasSize * layoutZoom;
             var canvasRect = GUILayoutUtility.GetRect(canvasSize.x, canvasSize.y, GUILayout.ExpandWidth(false));
 
-            EditorGUI.DrawRect(canvasRect, new Color(.12f, .14f, .17f));
+            EditorGUI.DrawRect(canvasRect, new Color(.08f, .10f, .12f));
+            EditorGUI.DrawRect(SeatLayoutGeometry.GetLayoutRect(canvasRect), new Color(.12f, .14f, .17f));
             HandleCanvasInput(canvasRect);
             DrawGrid(canvasRect);
             DrawSeats(canvasRect);
@@ -109,14 +110,15 @@ namespace CafeSeatMapper.EditorTools
         private void DrawGrid(Rect canvasRect)
         {
             if (!showAlignmentGuides) return;
+            var layoutRect = SeatLayoutGeometry.GetLayoutRect(canvasRect);
             Handles.color = new Color(1f, 1f, 1f, .12f);
             for (var line = 1; line < GridDivisions; line++)
             {
                 var ratio = line / (float)GridDivisions;
-                var x = Mathf.Lerp(canvasRect.xMin, canvasRect.xMax, ratio);
-                var y = Mathf.Lerp(canvasRect.yMin, canvasRect.yMax, ratio);
-                Handles.DrawDottedLine(new Vector3(x, canvasRect.yMin), new Vector3(x, canvasRect.yMax), 4f);
-                Handles.DrawDottedLine(new Vector3(canvasRect.xMin, y), new Vector3(canvasRect.xMax, y), 4f);
+                var x = Mathf.Lerp(layoutRect.xMin, layoutRect.xMax, ratio);
+                var y = Mathf.Lerp(layoutRect.yMin, layoutRect.yMax, ratio);
+                Handles.DrawDottedLine(new Vector3(x, layoutRect.yMin), new Vector3(x, layoutRect.yMax), 4f);
+                Handles.DrawDottedLine(new Vector3(layoutRect.xMin, y), new Vector3(layoutRect.xMax, y), 4f);
             }
         }
 
@@ -139,16 +141,17 @@ namespace CafeSeatMapper.EditorTools
         private void DrawAlignmentGuides(Rect canvasRect)
         {
             if (!showAlignmentGuides) return;
+            var layoutRect = SeatLayoutGeometry.GetLayoutRect(canvasRect);
             Handles.color = new Color(.98f, .78f, .18f, .9f);
             if (guideX.HasValue)
             {
-                var x = canvasRect.x + guideX.Value * canvasRect.width;
-                Handles.DrawDottedLine(new Vector3(x, canvasRect.yMin), new Vector3(x, canvasRect.yMax), 3f);
+                var x = layoutRect.x + guideX.Value * layoutRect.width;
+                Handles.DrawDottedLine(new Vector3(x, layoutRect.yMin), new Vector3(x, layoutRect.yMax), 3f);
             }
             if (guideY.HasValue)
             {
-                var y = canvasRect.y + (1f - guideY.Value) * canvasRect.height;
-                Handles.DrawDottedLine(new Vector3(canvasRect.xMin, y), new Vector3(canvasRect.xMax, y), 3f);
+                var y = layoutRect.y + (1f - guideY.Value) * layoutRect.height;
+                Handles.DrawDottedLine(new Vector3(layoutRect.xMin, y), new Vector3(layoutRect.xMax, y), 3f);
             }
         }
 
@@ -191,8 +194,9 @@ namespace CafeSeatMapper.EditorTools
         private void MoveSelectedSeat(Rect canvasRect, Event evt)
         {
             var movesTable = evt.shift || moveWholeTable;
+            var layoutRect = SeatLayoutGeometry.GetLayoutRect(canvasRect);
             var selectedSize = SeatLayoutGeometry.GetSquareSize(selectedSeat);
-            var rawPosition = selectedSeat.normalizedPosition + new Vector2(evt.delta.x / canvasRect.width, -evt.delta.y / canvasRect.height);
+            var rawPosition = selectedSeat.normalizedPosition + new Vector2(evt.delta.x / layoutRect.width, -evt.delta.y / layoutRect.height);
             var targetPosition = SeatLayoutGeometry.ClampPosition(rawPosition, selectedSize);
             var snappedPosition = snapToAlignment ? GetSnappedPosition(targetPosition, movesTable) : targetPosition;
             var movingSeats = GetMovingSeats(movesTable).ToList();

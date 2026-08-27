@@ -11,8 +11,18 @@ namespace CafeSeatMapper.EditorTools
         public const float CanvasWidth = 1680f;
         public const float CanvasHeight = 1160f;
         public const float DefaultSeatSide = .061f;
+        public const float CanvasPadding = .04f;
 
         public static Vector2 CanvasSize => new(CanvasWidth, CanvasHeight);
+
+        public static Rect GetLayoutRect(Rect canvas)
+        {
+            return new Rect(
+                canvas.x + canvas.width * CanvasPadding,
+                canvas.y + canvas.height * CanvasPadding,
+                canvas.width * (1f - CanvasPadding * 2f),
+                canvas.height * (1f - CanvasPadding * 2f));
+        }
 
         public static Vector2 GetNormalizedSquareSize(float side) => new(side * CanvasHeight / CanvasWidth, side);
 
@@ -51,11 +61,12 @@ namespace CafeSeatMapper.EditorTools
 
         public static Rect GetDisplayRect(Rect canvas, SeatDefinition seat)
         {
+            var layoutRect = GetLayoutRect(canvas);
             var size = GetSquareSize(seat);
-            var pixelSide = size.y * canvas.height;
+            var pixelSide = size.y * layoutRect.height;
             return new Rect(
-                canvas.x + seat.normalizedPosition.x * canvas.width,
-                canvas.y + (1f - seat.normalizedPosition.y - size.y) * canvas.height,
+                layoutRect.x + seat.normalizedPosition.x * layoutRect.width,
+                layoutRect.y + (1f - seat.normalizedPosition.y - size.y) * layoutRect.height,
                 pixelSide,
                 pixelSide);
         }
