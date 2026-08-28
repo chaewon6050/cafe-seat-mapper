@@ -14,9 +14,7 @@ namespace CafeSeatMapper.EditorTools
 
         [SerializeField] private SeatLayoutAsset layout;
         [SerializeField] private SeatDefinition selectedSeat;
-        [SerializeField] private bool moveWholeTable;
         [SerializeField] private bool showGrid = true;
-        [SerializeField] private bool preventSeatOverlap = true;
         [SerializeField] private float layoutZoom = 1f;
         [SerializeField] private Vector2 layoutScroll;
         [SerializeField] private Color normalSeatColor = new(.12f, .38f, .72f);
@@ -25,6 +23,8 @@ namespace CafeSeatMapper.EditorTools
 
         private bool changedDuringDrag;
         private bool dragUndoRecorded;
+        private Vector2 dragStartMousePosition;
+        private Vector2 dragStartSeatPosition;
 
         [MenuItem("Cafe 좌석 앱/좌석 배치 편집기")]
         public static void Open()
@@ -48,6 +48,7 @@ namespace CafeSeatMapper.EditorTools
                 return;
             }
 
+            HandleKeyboardInput();
             DrawControls();
             DrawCanvas();
             DrawSelectedSeatInspector();
@@ -75,13 +76,11 @@ namespace CafeSeatMapper.EditorTools
         {
             EditorGUILayout.LabelField("실제 홀 배치", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
-                "드래그: 좌석 이동 · Shift+드래그: 같은 테이블 이동 · Ctrl/⌘+트랙패드 스크롤: 확대/축소",
+                "클릭: 선택 · 드래그/방향키: 한 칸씩 이동 · Shift+드래그/방향키: 같은 테이블 이동 · Ctrl/⌘+트랙패드 스크롤: 확대/축소",
                 MessageType.None);
 
-            EditorGUILayout.LabelField($"고정 격자: {SeatGrid.Columns}열 × {SeatGrid.Rows}행 · 좌석 1개 = 격자 1칸", EditorStyles.miniLabel);
-            moveWholeTable = EditorGUILayout.ToggleLeft("항상 같은 테이블 함께 이동", moveWholeTable);
+            EditorGUILayout.LabelField($"고정 격자: {SeatGrid.Columns}열 × {SeatGrid.Rows}행 · 좌석 1개 = 격자 1칸 · 격자 밖/점유 칸 이동은 항상 차단", EditorStyles.miniLabel);
             showGrid = EditorGUILayout.ToggleLeft("점선 격자 표시", showGrid);
-            preventSeatOverlap = EditorGUILayout.ToggleLeft("다른 좌석과 겹치지 않기", preventSeatOverlap);
 
             EditorGUILayout.BeginHorizontal();
             layoutZoom = EditorGUILayout.Slider("배치 화면 확대", layoutZoom, ZoomMinimum, ZoomMaximum);
@@ -131,7 +130,6 @@ namespace CafeSeatMapper.EditorTools
         {
             var labelStyle = new GUIStyle(EditorStyles.centeredGreyMiniLabel) { fontStyle = FontStyle.Bold };
             labelStyle.normal.textColor = seatTextColor;
-
             foreach (var seat in layout.seats)
             {
                 var rect = SeatLayoutGeometry.GetDisplayRect(canvasRect, seat);
@@ -161,6 +159,11 @@ namespace CafeSeatMapper.EditorTools
             if (evt.type == EventType.MouseDown && evt.button == 0)
             {
                 selectedSeat = layout.seats.LastOrDefault(seat => SeatLayoutGeometry.GetDisplayRect(canvasRect, seat).Contains(evt.mousePosition));
+                if (selectedSeat != null)
+                {
+                    dragStartMousePosition = evt.mousePosition;
+                    dragStartSeatPosition = selectedSeat.normalizedPosition;
+                }
                 changedDuringDrag = false;
                 dragUndoRecorded = false;
                 Repaint();
@@ -170,39 +173,56 @@ namespace CafeSeatMapper.EditorTools
 
             if (evt.type == EventType.MouseDrag && evt.button == 0 && selectedSeat != null)
             {
-                MoveSelectedSeat(canvasRect, evt);
+                var layoutRect = SeatLayoutGeometry.GetLayoutRect(canvasRect);
+                var dragDistance = evt.mousePosition - dragStartMousePosition;
+                var targetPosition = dragStartSeatPosition + new Vector2(dragDistance.x / layoutRect.width, -dragDistance.y / layoutRect.height);
+                changedDuringDrag |= TryMoveSelectedToPosition(targetPosition, evt.shift, "좌석 배치 이동", true);
                 evt.Use();
             }
         }
 
-        private void MoveSelectedSeat(Rect canvasRect, Event evt)
+        private void HandleKeyboardInput()
         {
-            var movesTable = evt.shift || moveWholeTable;
-            var layoutRect = SeatLayoutGeometry.GetLayoutRect(canvasRect);
-            var rawPosition = selectedSeat.normalizedPosition + new Vector2(evt.delta.x / layoutRect.width, -evt.delta.y / layoutRect.height);
-            var snappedPosition = SeatGrid.GetPosition(SeatGrid.GetNearestCell(rawPosition));
+            var evt = Event.current;
+            if (selectedSeat == null || evt.type != EventType.KeyDown || EditorGUIUtility.editingTextField) return;
+
+            var direction = evt.keyCode switch
+            {
+                KeyCode.LeftArrow => new Vector2Int(-1, 0),
+                KeyCode.RightArrow => new Vector2Int(1, 0),
+                KeyCode.UpArrow => new Vector2Int(0, 1),
+                KeyCode.DownArrow => new Vector2Int(0, -1),
+                _ => Vector2Int.zero
+            };
+            if (direction == Vector2Int.zero) return;
+
+            var currentCell = SeatGrid.GetCell(selectedSeat);
+            TryMoveSelectedToPosition(SeatGrid.GetPosition(currentCell + direction), evt.shift, "좌석 배치 이동", false);
+            evt.Use();
+        }
+
+        private bool TryMoveSelectedToPosition(Vector2 targetPosition, bool movesTable, string undoName, bool deferSave)
+        {
+            var targetCell = SeatGrid.GetNearestCell(targetPosition);
+            var snappedPosition = SeatGrid.GetPosition(targetCell);
             var movingSeats = GetMovingSeats(movesTable).ToList();
             var delta = SeatLayoutGeometry.ClampGroupDelta(movingSeats, snappedPosition - selectedSeat.normalizedPosition);
+            if (delta.sqrMagnitude < .000001f || HasOccupiedTargetCell(delta, movingSeats)) return false;
 
-            if (preventSeatOverlap && HasOccupiedTargetCell(delta, movingSeats))
-            {
-                Repaint();
-                return;
-            }
+            if (deferSave) RecordDragUndo();
+            else Undo.RecordObject(layout, undoName);
 
-            RecordDragUndo();
             foreach (var seat in movingSeats) SeatGrid.SetCellFromPosition(seat, seat.normalizedPosition + delta, true);
-            changedDuringDrag = true;
-            EditorUtility.SetDirty(layout);
+            if (deferSave) EditorUtility.SetDirty(layout);
+            else SaveLayout();
             Repaint();
+            return true;
         }
 
         private bool HasOccupiedTargetCell(Vector2 delta, IReadOnlyCollection<SeatDefinition> movingSeats)
         {
             var occupiedCells = new HashSet<Vector2Int>(
-                layout.seats
-                    .Where(seat => !movingSeats.Contains(seat))
-                    .Select(SeatGrid.GetCell));
+                layout.seats.Where(seat => !movingSeats.Contains(seat)).Select(SeatGrid.GetCell));
 
             foreach (var seat in movingSeats)
             {
@@ -228,10 +248,14 @@ namespace CafeSeatMapper.EditorTools
             var cell = EditorGUILayout.Vector2IntField("격자 위치 (열, 행)", SeatGrid.GetCell(selectedSeat));
             if (!EditorGUI.EndChangeCheck()) return;
 
-            Undo.RecordObject(layout, "좌석 속성 수정");
-            selectedSeat.displayCode = displayCode;
-            SeatGrid.SetCell(selectedSeat, cell);
-            SaveLayout();
+            if (displayCode != selectedSeat.displayCode)
+            {
+                Undo.RecordObject(layout, "좌석 코드 수정");
+                selectedSeat.displayCode = displayCode;
+                SaveLayout();
+            }
+            if (cell != SeatGrid.GetCell(selectedSeat))
+                TryMoveSelectedToPosition(SeatGrid.GetPosition(cell), false, "좌석 위치 수정", false);
         }
 
         private void RecordDragUndo()
