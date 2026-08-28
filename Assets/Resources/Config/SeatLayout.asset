@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a8853d74a24d46448d475961f8b1a7b, type: 3}
   m_Name: SeatLayout
   m_EditorClassIdentifier: Assembly-CSharp::CafeSeatMapper.Domain.SeatLayoutAsset
-  layoutVersion: 3
+  layoutVersion: 4
   seats:
   - seatId: fw-1-seat-1
     displayCode: FW1-1

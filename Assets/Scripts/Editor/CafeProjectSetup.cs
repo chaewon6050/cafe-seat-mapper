@@ -26,6 +26,9 @@ namespace CafeSeatMapper.EditorTools
                 AssetDatabase.CreateAsset(layout, SeatLayoutEditorPaths.LayoutAsset);
             }
 
+            if (AssetDatabase.LoadAssetAtPath<TextAsset>(SeatLayoutEditorPaths.LayoutJson) == null && !SeatLayoutJsonEditorUtility.Export(layout, out var error))
+                Debug.LogError($"기본 좌석 JSON을 만들지 못했습니다: {error}");
+
             CreateMainSceneIfMissing();
             ConfigurePlayer();
             AssetDatabase.SaveAssets();

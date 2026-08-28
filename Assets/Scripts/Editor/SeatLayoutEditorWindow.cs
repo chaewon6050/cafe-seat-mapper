@@ -79,7 +79,18 @@ namespace CafeSeatMapper.EditorTools
                 "클릭: 선택 · 드래그/방향키: 한 칸씩 이동 · Shift+드래그/방향키: 같은 테이블 이동 · Ctrl/⌘+트랙패드 스크롤: 확대/축소",
                 MessageType.None);
 
-            EditorGUILayout.LabelField($"고정 격자: {SeatGrid.Columns}열 × {SeatGrid.Rows}행 · 좌석 1개 = 격자 1칸 · 격자 밖/점유 칸 이동은 항상 차단", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField($"고정 격자: {SeatGrid.Columns}열 × {SeatGrid.Rows}행 · 좌석 크기/위치는 칸 단위 · 격자 밖/겹침은 항상 차단", EditorStyles.miniLabel);
+            if (GUILayout.Button("배치 JSON 불러오기"))
+            {
+                var path = EditorUtility.OpenFilePanel("좌석 배치 JSON 불러오기", Application.dataPath + "/Resources/Config", "json");
+                if (!string.IsNullOrEmpty(path))
+                {
+                    Undo.RecordObject(layout, "좌석 배치 JSON 불러오기");
+                    if (SeatLayoutJsonEditorUtility.Import(layout, path, out var message)) { selectedSeat = null; Repaint(); EditorUtility.DisplayDialog("JSON 불러오기", message, "확인"); }
+                    else EditorUtility.DisplayDialog("JSON 불러오기 실패", message, "확인");
+                }
+            }
+            EditorGUILayout.HelpBox("SeatLayout.asset을 저장하면 SeatLayout.json이 자동으로 검증·갱신됩니다. JSON 불러오기는 백업 또는 외부 수정본을 적용할 때만 사용하세요.", MessageType.Info);
             showGrid = EditorGUILayout.ToggleLeft("점선 격자 표시", showGrid);
 
             EditorGUILayout.BeginHorizontal();
@@ -221,13 +232,15 @@ namespace CafeSeatMapper.EditorTools
 
         private bool HasOccupiedTargetCell(Vector2 delta, IReadOnlyCollection<SeatDefinition> movingSeats)
         {
-            var occupiedCells = new HashSet<Vector2Int>(
-                layout.seats.Where(seat => !movingSeats.Contains(seat)).Select(SeatGrid.GetCell));
+            var occupiedCells = new HashSet<Vector2Int>();
+            foreach (var seat in layout.seats.Where(seat => !movingSeats.Contains(seat)))
+            foreach (var cell in SeatGrid.GetOccupiedCells(seat, SeatGrid.GetCell(seat))) occupiedCells.Add(cell);
 
             foreach (var seat in movingSeats)
             {
                 var targetCell = SeatGrid.GetNearestCell(seat.normalizedPosition + delta);
-                if (!occupiedCells.Add(targetCell)) return true;
+                foreach (var cell in SeatGrid.GetOccupiedCells(seat, targetCell))
+                    if (!occupiedCells.Add(cell)) return true;
             }
             return false;
         }
@@ -246,6 +259,7 @@ namespace CafeSeatMapper.EditorTools
             EditorGUI.BeginChangeCheck();
             var displayCode = EditorGUILayout.TextField("표시 코드", selectedSeat.displayCode);
             var cell = EditorGUILayout.Vector2IntField("격자 위치 (열, 행)", SeatGrid.GetCell(selectedSeat));
+            var size = EditorGUILayout.Vector2IntField("격자 크기 (가로, 세로)", SeatGrid.GetSizeInCells(selectedSeat));
             if (!EditorGUI.EndChangeCheck()) return;
 
             if (displayCode != selectedSeat.displayCode)
@@ -256,8 +270,32 @@ namespace CafeSeatMapper.EditorTools
             }
             if (cell != SeatGrid.GetCell(selectedSeat))
                 TryMoveSelectedToPosition(SeatGrid.GetPosition(cell), false, "좌석 위치 수정", false);
+            if (size != SeatGrid.GetSizeInCells(selectedSeat))
+                TryResizeSelected(size);
         }
 
+        private void TryResizeSelected(Vector2Int requestedSize)
+        {
+            var size = SeatGrid.ClampSize(requestedSize);
+            var cell = SeatGrid.GetCell(selectedSeat);
+            if (!SeatGrid.IsWithinGrid(cell, size) || HasOccupiedCells(cell, size, selectedSeat))
+            {
+                ShowNotification(new GUIContent("격자 밖이거나 다른 좌석과 겹쳐 크기를 바꿀 수 없습니다."));
+                return;
+            }
+            Undo.RecordObject(layout, "좌석 크기 수정");
+            SeatGrid.SetCell(selectedSeat, cell, size);
+            SaveLayout();
+        }
+
+        private bool HasOccupiedCells(Vector2Int cell, Vector2Int size, SeatDefinition excludedSeat)
+        {
+            var temporarySeat = new SeatDefinition { normalizedSize = new Vector2(size.x / (float)SeatGrid.Columns, size.y / (float)SeatGrid.Rows) };
+            var occupied = new HashSet<Vector2Int>();
+            foreach (var seat in layout.seats.Where(seat => seat != excludedSeat))
+            foreach (var occupiedCell in SeatGrid.GetOccupiedCells(seat, SeatGrid.GetCell(seat))) occupied.Add(occupiedCell);
+            return SeatGrid.GetOccupiedCells(temporarySeat, cell).Any(occupied.Contains);
+        }
         private void RecordDragUndo()
         {
             if (dragUndoRecorded) return;
@@ -277,6 +315,7 @@ namespace CafeSeatMapper.EditorTools
         {
             EditorUtility.SetDirty(layout);
             AssetDatabase.SaveAssets();
+            SeatLayoutJsonAutoExporter.QueueExport();
         }
     }
 }

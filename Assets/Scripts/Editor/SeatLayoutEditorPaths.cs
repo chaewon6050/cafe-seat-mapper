@@ -5,6 +5,7 @@ namespace CafeSeatMapper.EditorTools
     internal static class SeatLayoutEditorPaths
     {
         public const string LayoutAsset = "Assets/Resources/Config/SeatLayout.asset";
+        public const string LayoutJson = "Assets/Resources/Config/SeatLayout.json";
         public const string MainScene = "Assets/Scenes/Main.unity";
     }
 }

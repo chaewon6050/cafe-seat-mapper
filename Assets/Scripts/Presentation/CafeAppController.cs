@@ -17,7 +17,7 @@ namespace CafeSeatMapper.Presentation
         private const float SeatMapPadding = .04f;
         private readonly Dictionary<string, int> ordersBySeat = new();
         private readonly Dictionary<string, Button> seatButtons = new();
-        private SeatLayoutAsset layout;
+        private List<SeatDefinition> seats;
         private JsonAssignmentRepository repository;
         private AppMode mode = AppMode.Idle;
         private string input = string.Empty;
@@ -36,15 +36,10 @@ namespace CafeSeatMapper.Presentation
             OnDemandRendering.renderFrameInterval = 2;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
-            layout = Resources.Load<SeatLayoutAsset>("Config/SeatLayout");
-            if (layout != null && layout.layoutVersion < SeatGrid.LayoutVersion)
+            var layoutRepository = new JsonSeatLayoutRepository();
+            if (!layoutRepository.TryLoad(out seats, out var layoutError) || seats.Count == 0)
             {
-                foreach (var seat in layout.seats) SeatGrid.SetCellFromPosition(seat, seat.normalizedPosition);
-                layout.layoutVersion = SeatGrid.LayoutVersion;
-            }
-            if (layout == null || layout.seats.Count == 0)
-            {
-                Debug.LogError("좌석 배치 설정이 없습니다. Cafe 좌석 앱 > 프로젝트 초기 설정을 실행하세요.");
+                Debug.LogError($"좌석 배치 설정을 읽지 못했습니다: {layoutError}");
                 return;
             }
 
@@ -56,7 +51,7 @@ namespace CafeSeatMapper.Presentation
 
         private void LoadAssignments()
         {
-            var validSeatIds = new HashSet<string>(layout.seats.Select(seat => seat.seatId));
+            var validSeatIds = new HashSet<string>(seats.Select(seat => seat.seatId));
             foreach (var assignment in repository.Load().assignments)
             {
                 if (validSeatIds.Contains(assignment.seatId) && assignment.orderNumber > 0)
@@ -99,8 +94,8 @@ namespace CafeSeatMapper.Presentation
             var mapPanel = Panel(root.transform, "SeatMap", new Color(0.12f, 0.14f, 0.17f));
             Place(mapPanel.GetComponent<RectTransform>(), new(0.30f, 0.07f), new(0.675f, 0.80f));
             seatArea = mapPanel.transform;
-            var mapBounds = SeatMapBounds.From(layout.seats, SeatMapPadding);
-            foreach (var seat in layout.seats)
+            var mapBounds = SeatMapBounds.From(seats, SeatMapPadding);
+            foreach (var seat in seats)
             {
                 var currentSeat = seat;
                 var button = Button(seatArea, currentSeat.displayCode, new Color(0.27f, 0.31f, 0.36f), () => SeatPressed(currentSeat));
@@ -246,7 +241,7 @@ namespace CafeSeatMapper.Presentation
         }
 
         private AppSaveData ToSaveData() => new() { assignments = ordersBySeat.Select(pair => new SeatAssignment { seatId = pair.Key, orderNumber = pair.Value }).ToList() };
-        private SeatDefinition GetSeat(string seatId) => layout.seats.First(seat => seat.seatId == seatId);
+        private SeatDefinition GetSeat(string seatId) => seats.First(seat => seat.seatId == seatId);
 
         private void Refresh()
         {
@@ -258,7 +253,7 @@ namespace CafeSeatMapper.Presentation
                 AppMode.SelectingMoveTarget => $"주문 #{selectedOrder}번을 이동할 새 좌석을 선택하세요. (취소: ⌫)",
                 _ => "주문 번호를 입력하세요."
             };
-            foreach (var seat in layout.seats)
+            foreach (var seat in seats)
             {
                 var label = seatButtons[seat.seatId].GetComponentInChildren<TMP_Text>();
                 label.text = ordersBySeat.TryGetValue(seat.seatId, out var order) ? $"{seat.displayCode}\n#{order}" : seat.displayCode;
