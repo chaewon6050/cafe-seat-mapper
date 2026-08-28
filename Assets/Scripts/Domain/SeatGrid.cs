@@ -6,8 +6,8 @@ namespace CafeSeatMapper.Domain
     public static class SeatGrid
     {
         public const int Columns = 25;
-        public const int Rows = 16;
-        public const int LayoutVersion = 2;
+        public const int Rows = 17;
+        public const int LayoutVersion = 3;
 
         public static Vector2 CellSize => new(1f / Columns, 1f / Rows);
 

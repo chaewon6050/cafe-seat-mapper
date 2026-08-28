@@ -8,9 +8,9 @@ namespace CafeSeatMapper.EditorTools
     /// <summary>25×16 좌석 격자를 편집기 화면 좌표로 변환합니다.</summary>
     internal static class SeatLayoutGeometry
     {
-        // 캔버스와 격자판의 비율을 25:16으로 맞춰 모든 셀을 화면에서 정사각형으로 표시합니다.
+        // 캔버스와 격자판의 비율을 25:17으로 맞춰 모든 셀을 화면에서 정사각형으로 표시합니다.
         public const float CanvasWidth = 1750f;
-        public const float CanvasHeight = 1120f;
+        public const float CanvasHeight = 1190f;
         public const float CanvasPadding = .04f;
 
         public static Vector2 CanvasSize => new(CanvasWidth, CanvasHeight);
