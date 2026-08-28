@@ -37,6 +37,11 @@ namespace CafeSeatMapper.Presentation
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
             layout = Resources.Load<SeatLayoutAsset>("Config/SeatLayout");
+            if (layout != null && layout.layoutVersion < SeatGrid.LayoutVersion)
+            {
+                foreach (var seat in layout.seats) SeatGrid.SetCellFromPosition(seat, seat.normalizedPosition);
+                layout.layoutVersion = SeatGrid.LayoutVersion;
+            }
             if (layout == null || layout.seats.Count == 0)
             {
                 Debug.LogError("좌석 배치 설정이 없습니다. Cafe 좌석 앱 > 프로젝트 초기 설정을 실행하세요.");

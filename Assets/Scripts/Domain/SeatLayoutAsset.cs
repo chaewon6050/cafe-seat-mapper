@@ -18,7 +18,7 @@ namespace CafeSeatMapper.Domain
     [CreateAssetMenu(fileName = "SeatLayout", menuName = "Cafe Seat Mapper/Seat Layout")]
     public class SeatLayoutAsset : ScriptableObject
     {
-        public int layoutVersion = 1;
+        public int layoutVersion = SeatGrid.LayoutVersion;
         public List<SeatDefinition> seats = new();
     }
 }

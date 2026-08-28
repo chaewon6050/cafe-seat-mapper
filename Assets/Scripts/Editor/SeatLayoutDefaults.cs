@@ -26,6 +26,7 @@ namespace CafeSeatMapper.EditorTools
         {
             var seats = new List<SeatDefinition>();
             foreach (var table in Tables) AddTable(seats, table);
+            foreach (var seat in seats) SeatGrid.SetCellFromPosition(seat, seat.normalizedPosition);
             return seats;
         }
 
@@ -44,7 +45,7 @@ namespace CafeSeatMapper.EditorTools
                     tableCode = table.code,
                     displayCode = $"{table.code}-{index + 1}",
                     normalizedPosition = table.origin + new Vector2(column * SeatSpacingX, -row * SeatSpacingY),
-                    normalizedSize = SeatLayoutGeometry.GetNormalizedSquareSize(SeatLayoutGeometry.DefaultSeatSide)
+                    normalizedSize = SeatGrid.CellSize
                 });
             }
         }
